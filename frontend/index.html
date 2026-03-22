@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitStudy SPA</title>
+
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sidebar-width: 260px;
+    }
+
+    body {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background-color: #f1f5ff;
+    }
+
+    #sidebar-placeholder {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      height: 100vh;
+    }
+
+    #page-content {
+      flex: 1;
+      height: 100vh;
+      overflow-y: auto;
+      min-width: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Login page styling */
+    .page {
+      display: none;
+      padding: 2rem;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 2rem;
+    }
+
+    .login-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-card h2 {
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .login-card p {
+      color: #64748b;
+      margin-bottom: 2rem;
+    }
+
+    .tab-container {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      background: #f1f5f9;
+      padding: 0.25rem;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: white;
+      color: #1e293b;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.875rem;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-secondary {
+      background: #6b7280;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #4b5563;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn-white {
+      background: white;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+
+    .btn-white:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #3b82f6;
+      border: 1px solid #3b82f6;
+    }
+
+    .btn-outline:hover {
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* Page content styling */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .page-header h2 {
+      color: #1e293b;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      overflow-y: auto;
+      padding: 2rem 0;
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 500px;
+      max-height: calc(100vh - 4rem);
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .close {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #6b7280;
+    }
+
+    /* Notification toast */
+    .notification-toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 1rem 1.5rem;
+      background: #10b981;
+      color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      z-index: 1001;
+    }
+
+    .notification-toast.show {
+      transform: translateX(0);
+    }
+
+    /* Task filters */
+    .task-filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .task-filters select {
+      padding: 0.5rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      background: white;
+    }
+
+    /* Stats grid for non-dashboard pages */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* Task list styling */
+    .task-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-left: 4px solid #3b82f6;
+    }
+
+    .task-item h4 {
+      margin: 0 0 0.5rem 0;
+      color: #1e293b;
+    }
+
+    .task-item p {
+      margin: 0;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .task-meta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Calendar styling */
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .calendar-view {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .calendar-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+    }
+
+    .calendar-header div {
+      background: #f9fafb;
+      padding: 0.75rem;
+      text-align: center;
+      font-weight: 600;
+      color: #374151;
+      font-size: 0.875rem;
+      border-right: 1px solid #e5e7eb;
+    }
+
+    .calendar-header div:last-child {
+      border-right: none;
+    }
+
+    .calendar-header div.weekend {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: #e5e7eb;
+      border: 1px solid #e5e7eb;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+    }
+
+    .calendar-day {
+      background: white;
+      min-height: 100px;
+      padding: 0.5rem;
+      position: relative;
+      border-right: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .calendar-day:nth-child(7n) {
+      border-right: none;
+    }
+
+    .calendar-day.other-month {
+      background: #f9fafb;
+      color: #9ca3af;
+    }
+
+    .calendar-day.weekend {
+      background: #fefce8;
+    }
+
+    .calendar-day.today {
+      background: #eff6ff;
+    }
+
+    .calendar-day.selected {
+      background: #dbeafe;
+      box-shadow: inset 0 0 0 2px #3b82f6;
+    }
+
+    .day-number {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #374151;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .calendar-day.other-month .day-number {
+      color: #9ca3af;
+    }
+
+    .calendar-day.today .day-number {
+      color: #1d4ed8;
+    }
+
+    .calendar-day.weekend .day-number {
+      color: #92400e;
+    }
+
+    .today-indicator {
+      background: #3b82f6;
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .calendar-tasks {
+      flex: 1;
+      overflow-y: auto;
+      font-size: 0.75rem;
+    }
+
+    .calendar-task {
+      background: #3b82f6;
+      color: white;
+      padding: 0.2rem 0.4rem;
+      border-radius: 3px;
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.7rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .calendar-task:hover {
+      background: #2563eb;
+    }
+
+    .calendar-task.high-priority {
+      background: #ef4444;
+    }
+
+    .calendar-task.high-priority:hover {
+      background: #dc2626;
+    }
+
+    .calendar-task.medium-priority {
+      background: #f59e0b;
+    }
+
+    .calendar-task.medium-priority:hover {
+      background: #d97706;
+    }
+
+    .calendar-task.low-priority {
+      background: #10b981;
+    }
+
+    .calendar-task.low-priority:hover {
+      background: #059669;
+    }
+
+    .more-tasks {
+      color: #6b7280;
+      font-size: 0.7rem;
+      font-style: italic;
+      cursor: pointer;
+      margin-top: 0.2rem;
+    }
+
+    .more-tasks:hover {
+      color: #374151;
+    }
+
+    /* Task Details Modal */
+    .task-detail-item {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .task-detail-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .task-detail-item strong {
+      color: #374151;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .task-detail-item p {
+      color: #6b7280;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .status-badge, .priority-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .upcoming-deadlines {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .deadline-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .deadline-item.urgent {
+      background: #fee2e2;
+      border-left-color: #ef4444;
+    }
+
+    .deadline-title {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .deadline-date {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    /* Exercise styling */
+    .exercise-types {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    .exercise-types h3 {
+      color: #1f2937;
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .exercise-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exercise-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+      border-color: #3b82f6;
+    }
+
+    .exercise-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .exercise-card.selected {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #3b82f6;
+      box-shadow: 0 8px 16px rgba(59, 130, 246, 0.2);
+    }
+
+    .exercise-card.selected::before {
+      transform: scaleX(1);
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+    }
+
+    .exercise-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .exercise-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+
+    .exercise-description {
+      color: #6b7280;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .exercise-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .exercise-duration {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .exercise-difficulty {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .difficulty-easy {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .difficulty-medium {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .difficulty-hard {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .exercise-timer {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      padding: 3rem;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border: 1px solid #334155;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exercise-timer::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .timer-display {
+      position: relative;
+      z-index: 1;
+    }
+
+    .timer-display #timerTime {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      margin-bottom: 1rem;
+      font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+
+    .timer-display #timerStatus {
+      color: #94a3b8;
+      font-size: 1.125rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timer-controls .btn {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timer-controls .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .timer-controls .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .timer-controls .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .timer-controls .btn:disabled:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Wellness styling */
+    .wellness-form {
+      background: linear-gradient(135deg, #fef7ff 0%, #f3e8ff 100%);
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(147, 51, 234, 0.1);
+      margin-bottom: 2rem;
+      border: 1px solid #e9d5ff;
+    }
+
+    .wellness-form h3 {
+      color: #581c87;
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .mood-selector {
+      margin-bottom: 2rem;
+    }
+
+    .mood-selector label {
+      display: block;
+      color: #581c87;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      font-size: 1.125rem;
+      text-align: center;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .emoji-option {
+      background: white;
+      border: 2px solid #e9d5ff;
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emoji-option::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, rgba(147, 51, 234, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s, height 0.4s;
+    }
+
+    .emoji-option:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 24px rgba(147, 51, 234, 0.2);
+      border-color: #9333ea;
+    }
+
+    .emoji-option:hover::before {
+      width: 120px;
+      height: 120px;
+    }
+
+    .emoji-option.selected {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+      border-color: #9333ea;
+      box-shadow: 0 8px 16px rgba(147, 51, 234, 0.3);
+      transform: scale(1.05);
+    }
+
+    .emoji-option.selected::before {
+      width: 120px;
+      height: 120px;
+    }
+
+    .emoji-face {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .emoji-option:hover .emoji-face {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    .emoji-label {
+      font-size: 0.75rem;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .emoji-option.selected .emoji-label {
+      color: #9333ea;
+    }
+
+    .wellness-notes {
+      margin-top: 2rem;
+    }
+
+    .wellness-notes label {
+      display: block;
+      color: #581c87;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .wellness-notes textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #e9d5ff;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 100px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      background: white;
+    }
+
+    .wellness-notes textarea:focus {
+      outline: none;
+      border-color: #9333ea;
+      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+    }
+
+    .wellness-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .wellness-actions .btn {
+      padding: 1rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wellness-actions .btn-primary {
+      background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%);
+      color: white;
+      border: none;
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
+    }
+
+    .wellness-actions .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.4);
+    }
+
+    .wellness-actions .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .wellness-actions .btn-primary:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .wellness-stats {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    .wellness-stats h3 {
+      color: #1f2937;
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .recommendations {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(34, 197, 94, 0.1);
+      border: 1px solid #bbf7d0;
+    }
+
+    .recommendations h3 {
+      color: #166534;
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .recommendation-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      border-left: 4px solid #22c55e;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .recommendation-item h4 {
+      color: #166534;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .recommendation-item p {
+      color: #6b7280;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Profile Settings styling */
+    .profile-forms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .profile-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .profile-section h3 {
+      color: #1f2937;
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .profile-section .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-section .form-group label {
+      display: block;
+      color: #374151;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-section .form-group input,
+    .profile-section .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .profile-section .form-group input:focus,
+    .profile-section .form-group select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .profile-section .form-group select:disabled {
+      background-color: #f3f4f6;
+      cursor: not-allowed;
+    }
+
+    .profile-section .btn {
+      width: 100%;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    @media (max-width: 768px) {
+      .profile-forms {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    /* Teacher Dashboard styling */
+    .deadlines-overview,
+    .behavior-reports,
+    .wellness-reports {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid #e5e7eb;
+      margin-bottom: 2rem;
+    }
+
+    .deadline-filters,
+    .report-filters,
+    .wellness-filters,
+    .student-filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .deadline-filters select,
+    .report-filters select,
+    .wellness-filters select,
+    .student-filters select,
+    .student-filters input {
+      padding: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      background: white;
+    }
+
+    .deadline-filters select:focus,
+    .report-filters select:focus,
+    .wellness-filters select:focus,
+    .student-filters select:focus,
+    .student-filters input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    #deadlinesTable,
+    #behaviorReports,
+    #wellnessReports {
+      overflow-x: auto;
+    }
+
+    .deadline-item,
+    .behavior-item,
+    .wellness-item {
+      padding: 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      background: #f9fafb;
+    }
+
+    .deadline-item h4,
+    .behavior-item h4,
+    .wellness-item h4 {
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .deadline-item .deadline-info,
+    .behavior-item .behavior-info,
+    .wellness-item .wellness-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .deadline-item .student-name,
+    .behavior-item .student-name,
+    .wellness-item .student-name {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .deadline-item .due-date,
+    .behavior-item .date-range,
+    .wellness-item .date-range {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    .deadline-overdue {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .deadline-overdue h4 {
+      color: #dc2626;
+    }
+
+    .deadline-today {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .deadline-today h4 {
+      color: #d97706;
+    }
+
+    .report-summary,
+    .wellness-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-stat {
+      text-align: center;
+      padding: 1rem;
+      background: #f3f4f6;
+      border-radius: 8px;
+    }
+
+    .summary-stat .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .summary-stat .label {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
+
+    .trend-chart {
+      height: 200px;
+      background: #f9fafb;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      font-style: italic;
+      margin-top: 1rem;
+    }
+
+    /* Progress styling */
+    .achievements {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .achievement-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      background: #f8fafc;
+    }
+
+    /* Teacher page styling */
+    .teacher-overview {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .students-list {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .at-risk-students {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .stats-row {
+        flex-direction: column;
+      }
+      
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .page-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="sidebar-placeholder"></div>
+
+  <div id="page-content">
+            <!-- Login Page -->
+            <div id="loginPage" class="page active">
+                <div class="login-container">
+                    <div class="login-card">
+                        <h2>Welcome to FitStudy</h2>
+                        <p>Your personal study companion</p>
+                        
+                        <div class="tab-container">
+                            <button class="tab-btn active" data-tab="login">Login</button>
+                            <button class="tab-btn" data-tab="register">Register</button>
+                        </div>
+
+                        <form id="loginForm" class="auth-form active">
+                            <div class="form-group">
+                                <label for="loginEmail">Email</label>
+                                <input type="email" id="loginEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <input type="password" id="loginPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+
+                        <form id="registerForm" class="auth-form">
+                            <div class="form-group">
+                                <label for="registerName">Name</label>
+                                <input type="text" id="registerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerEmail">Email</label>
+                                <input type="email" id="registerEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerPassword">Password</label>
+                                <input type="password" id="registerPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerRole">Role</label>
+                                <select id="registerRole">
+                                    <option value="STUDENT">Student</option>
+                                    <option value="TEACHER">Teacher</option>
+                                    <option value="COUNSELOR">Counselor</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page">
+                <div class="dashboard-container">
+                    
+                    <div class="main-col">
+                        
+                        <!-- KPI Stats Row -->
+                        <div class="stats-row">
+                            <div class="stat-mini kpi-study">
+                                <h4 id="weeklyStudyTime">12.5h</h4>
+                                <p>Study time this week</p>
+                            </div>
+                            <div class="stat-mini kpi-tasks">
+                                <h4 id="taskCompletion">8/12</h4>
+                                <p>Tasks completed</p>
+                            </div>
+                            <div class="stat-mini kpi-streak">
+                                <h4 id="currentStreak">5 days</h4>
+                                <p>Current streak</p>
+                            </div>
+                            <div class="stat-mini kpi-progress">
+                                <h4 id="weeklyProgress">78%</h4>
+                                <p>Weekly progress</p>
+                            </div>
+                        </div>
+
+                        <!-- Hero Banner -->
+                        <section class="hero-banner">
+                            <span class="tag">Ready to focus</span>
+                            <h2>Continue: Data Structures</h2>
+                            <p>You're 65% through Chapter 4. A quick 25-minute session will help you finish binary trees.</p>
+                            <div class="hero-btns">
+                                <button class="btn-white">Start Focus Session</button>
+                                <button class="btn-outline">Change Topic</button>
+                            </div>
+                        </section>
+
+                        <!-- Schedule -->
+                        <div class="schedule-section">
+                            <div class="section-title">
+                                <span>Today's Schedule</span>
+                                <span class="view-all">View all</span>
+                            </div>
+
+                            <div id="todaySchedule">
+                                <div class="item-card">
+                                    <div class="icon-box">📊</div>
+                                    <div>
+                                        <strong>Algorithms — Binary Search Practice</strong>
+                                        <div style="font-size:12px; color:var(--text-secondary)">CS 201 • 30 min</div>
+                                    </div>
+                                </div>
+
+                                <div class="item-card">
+                                    <div class="icon-box">📐</div>
+                                    <div>
+                                        <strong>Linear Algebra — Matrix Operations</strong>
+                                        <div style="font-size:12px; color:var(--text-secondary)">MATH 201 • 45 min</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Courses -->
+                        <div class="courses-section">
+                            <div class="section-title">Course Progress</div>
+                            <div class="course-grid">
+                                <div class="course-card course-ds">
+                                    <strong>Data Structures</strong>
+                                    <div class="progress-container">
+                                        <div class="progress-fill" style="width:65%; background:#3b82f6;"></div>
+                                    </div>
+                                </div>
+                                <div class="course-card course-algo">
+                                    <strong>Algorithms</strong>
+                                    <div class="progress-container">
+                                        <div class="progress-fill" style="width:40%; background:#06b6d4;"></div>
+                                    </div>
+                                </div>
+                                <div class="course-card course-math">
+                                    <strong>Linear Algebra</strong>
+                                    <div class="progress-container">
+                                        <div class="progress-fill" style="width:48%; background:#f59e0b;"></div>
+                                    </div>
+                                </div>
+                                <div class="course-card course-ai">
+                                    <strong>Intro to AI</strong>
+                                    <div class="progress-container">
+                                        <div class="progress-fill" style="width:25%; background:#22c55e;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="right-col">
+                        <!-- Weekly Goal -->
+                        <div class="insight-card">
+                            <strong>Weekly Goal</strong>
+                            <div class="circle-box" id="weeklyGoal">75%</div>
+                            <div style="text-align:center; font-size:13px; color:var(--text-secondary)">15h / 20h</div>
+                        </div>
+
+                        <!-- Daily Habits -->
+                        <div class="insight-card">
+                            <strong style="margin-bottom:20px; display:block">Daily Habits</strong>
+                            <div class="habit-row">
+                                <span>Sleep</span>
+                                <div class="habit-bar"><div class="habit-fill" style="width:90%; background:#4ade80"></div></div>
+                            </div>
+                            <div class="habit-row">
+                                <span>Water</span>
+                                <div class="habit-bar"><div class="habit-fill" style="width:60%; background:#3b82f6"></div></div>
+                            </div>
+                            <div class="habit-row">
+                                <span>Breaks</span>
+                                <div class="habit-bar"><div class="habit-fill" style="width:75%; background:#f59e0b"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming -->
+                        <div class="insight-card">
+                            <strong>Upcoming</strong>
+                            <div id="upcomingDeadlines">
+                                <div class="upcoming-item bg-red">
+                                    <strong>Algorithm Assignment</strong><br>
+                                    <span>Due tomorrow</span>
+                                </div>
+                                <div class="upcoming-item bg-yellow">
+                                    <strong>Math Quiz Chapter 5</strong><br>
+                                    <span>In 3 days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks Page -->
+            <div id="tasksPage" class="page">
+                <div class="page-header">
+                    <h2>Task Management</h2>
+                    <button id="addTaskBtn" class="btn btn-primary">Add New Task</button>
+                </div>
+
+                <div class="task-filters">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="COMPLETED">Completed</option>
+                        <option value="OVERDUE">Overdue</option>
+                    </select>
+                    <select id="priorityFilter">
+                        <option value="">All Priority</option>
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HIGH">High</option>
+                        <option value="URGENT">Urgent</option>
+                    </select>
+                </div>
+
+                <div id="tasksList"></div>
+
+                <!-- Task Modal -->
+                <div id="taskModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3 id="taskModalTitle">Add New Task</h3>
+                        <form id="taskForm">
+                            <div class="form-group">
+                                <label for="taskTitle">Title *</label>
+                                <input type="text" id="taskTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="taskDescription">Description</label>
+                                <textarea id="taskDescription" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="taskDeadline">Deadline</label>
+                                <input type="datetime-local" id="taskDeadline">
+                            </div>
+                            <div class="form-group">
+                                <label for="taskPriority">Priority</label>
+                                <select id="taskPriority">
+                                    <option value="LOW">Low</option>
+                                    <option value="MEDIUM" selected>Medium</option>
+                                    <option value="HIGH">High</option>
+                                    <option value="URGENT">Urgent</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="taskStatus">Status</label>
+                                <select id="taskStatus">
+                                    <option value="PENDING">Pending</option>
+                                    <option value="IN_PROGRESS">In Progress</option>
+                                    <option value="COMPLETED">Completed</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Task</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Page -->
+            <div id="calendarPage" class="page">
+                <div class="page-header">
+                    <h2>Calendar & Planning</h2>
+                    <div class="calendar-nav">
+                        <button id="prevWeekBtn" class="btn btn-secondary">← Previous Month</button>
+                        <span id="currentWeek"></span>
+                        <button id="nextWeekBtn" class="btn btn-secondary">Next Month →</button>
+                    </div>
+                </div>
+
+                <div class="calendar-view">
+                    <div id="weekView"></div>
+                </div>
+
+                <div class="upcoming-deadlines">
+                    <h3>Upcoming Deadlines</h3>
+                    <div id="deadlinesList"></div>
+                </div>
+            </div>
+
+            <!-- Exercises Page -->
+            <div id="exercisesPage" class="page">
+                <div class="page-header">
+                    <h2>Focus Exercises</h2>
+                </div>
+
+                <div class="exercise-types">
+                    <h3>Available Exercises</h3>
+                    <div id="exerciseTypesList"></div>
+                </div>
+
+                <div class="exercise-timer">
+                    <div id="timerDisplay" class="timer-display">
+                        <span id="timerTime">00:00</span>
+                        <div id="timerStatus">Select an exercise to start</div>
+                    </div>
+                    <div id="timerControls" class="timer-controls">
+                        <button id="startTimerBtn" class="btn btn-primary" disabled>Start</button>
+                        <button id="pauseTimerBtn" class="btn btn-secondary" disabled>Pause</button>
+                        <button id="stopTimerBtn" class="btn btn-danger" disabled>Stop</button>
+                    </div>
+                </div>
+
+                <div class="exercise-stats">
+                    <h3>Your Exercise Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalExercises">0</div>
+                            <div class="stat-label">Total Exercises</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completedExercises">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="exerciseMinutes">0</div>
+                            <div class="stat-label">Total Minutes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wellness Page -->
+            <div id="wellnessPage" class="page">
+                <div class="page-header">
+                    <h2>Wellness Tracking</h2>
+                </div>
+
+                <div class="wellness-form">
+                    <h3>How are you feeling today?</h3>
+                    <form id="wellnessForm">
+                        <div class="mood-selector">
+                            <label>How's your stress level?</label>
+                            <div class="emoji-grid" id="stressEmojiGrid">
+                                <div class="emoji-option" data-value="1">
+                                    <span class="emoji-face">😌</span>
+                                    <span class="emoji-label">Very Calm</span>
+                                </div>
+                                <div class="emoji-option" data-value="2">
+                                    <span class="emoji-face">😊</span>
+                                    <span class="emoji-label">Relaxed</span>
+                                </div>
+                                <div class="emoji-option" data-value="3">
+                                    <span class="emoji-face">🙂</span>
+                                    <span class="emoji-label">Good</span>
+                                </div>
+                                <div class="emoji-option" data-value="4">
+                                    <span class="emoji-face">😐</span>
+                                    <span class="emoji-label">Okay</span>
+                                </div>
+                                <div class="emoji-option" data-value="5">
+                                    <span class="emoji-face">😟</span>
+                                    <span class="emoji-label">Slightly Stressed</span>
+                                </div>
+                                <div class="emoji-option" data-value="6">
+                                    <span class="emoji-face">😰</span>
+                                    <span class="emoji-label">Stressed</span>
+                                </div>
+                                <div class="emoji-option" data-value="7">
+                                    <span class="emoji-face">😥</span>
+                                    <span class="emoji-label">Very Stressed</span>
+                                </div>
+                                <div class="emoji-option" data-value="8">
+                                    <span class="emoji-face">😓</span>
+                                    <span class="emoji-label">Overwhelmed</span>
+                                </div>
+                                <div class="emoji-option" data-value="9">
+                                    <span class="emoji-face">😱</span>
+                                    <span class="emoji-label">Anxious</span>
+                                </div>
+                                <div class="emoji-option" data-value="10">
+                                    <span class="emoji-face">🤯</span>
+                                    <span class="emoji-label">Extremely Stressed</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="stressLevel" value="5">
+                        </div>
+
+                        <div class="mood-selector">
+                            <label>How's your focus level?</label>
+                            <div class="emoji-grid" id="focusEmojiGrid">
+                                <div class="emoji-option" data-value="1">
+                                    <span class="emoji-face">🤯</span>
+                                    <span class="emoji-label">Can't Focus</span>
+                                </div>
+                                <div class="emoji-option" data-value="2">
+                                    <span class="emoji-face">😵</span>
+                                    <span class="emoji-label">Distracted</span>
+                                </div>
+                                <div class="emoji-option" data-value="3">
+                                    <span class="emoji-face">😔</span>
+                                    <span class="emoji-label">Struggling</span>
+                                </div>
+                                <div class="emoji-option" data-value="4">
+                                    <span class="emoji-face">😐</span>
+                                    <span class="emoji-label">Neutral</span>
+                                </div>
+                                <div class="emoji-option selected" data-value="5">
+                                    <span class="emoji-face">🤔</span>
+                                    <span class="emoji-label">Moderate</span>
+                                </div>
+                                <div class="emoji-option" data-value="6">
+                                    <span class="emoji-face">😌</span>
+                                    <span class="emoji-label">Focused</span>
+                                </div>
+                                <div class="emoji-option" data-value="7">
+                                    <span class="emoji-face">🙂</span>
+                                    <span class="emoji-label">Good Focus</span>
+                                </div>
+                                <div class="emoji-option" data-value="8">
+                                    <span class="emoji-face">😎</span>
+                                    <span class="emoji-label">Sharp</span>
+                                </div>
+                                <div class="emoji-option" data-value="9">
+                                    <span class="emoji-face">🤓</span>
+                                    <span class="emoji-label">Very Sharp</span>
+                                </div>
+                                <div class="emoji-option" data-value="10">
+                                    <span class="emoji-face">🚀</span>
+                                    <span class="emoji-label">Peak Focus</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="focusLevel" value="5">
+                        </div>
+
+                        <div class="wellness-notes">
+                            <label for="wellnessNotes">How are you feeling today? (optional)</label>
+                            <textarea id="wellnessNotes" rows="3" placeholder="Any specific concerns, achievements, or thoughts you'd like to share?"></textarea>
+                        </div>
+
+                        <div class="wellness-actions">
+                            <button type="submit" class="btn btn-primary">Save Wellness Entry 💚</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="wellness-stats">
+                    <h3>Your Wellness Trends</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="avgStress">0</div>
+                            <div class="stat-label">Average Stress</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="avgFocus">0</div>
+                            <div class="stat-label">Average Focus</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="wellnessEntries">0</div>
+                            <div class="stat-label">Total Entries</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Personalized Recommendations</h3>
+                    <div id="recommendationsList"></div>
+                </div>
+            </div>
+
+            <!-- Progress Page -->
+            <div id="progressPage" class="page">
+                <div class="page-header">
+                    <h2>Progress & Achievements</h2>
+                </div>
+
+                <div class="progress-stats">
+                    <h3>Your Progress</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="progressTotalTasks">0</div>
+                            <div class="stat-label">Total Tasks</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="progressCompletedTasks">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="progressCompletionRate">0%</div>
+                            <div class="stat-label">Completion Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="currentStreak">0</div>
+                            <div class="stat-label">Current Streak</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements">
+                    <h3>Achievements</h3>
+                    <div id="achievementsList"></div>
+                </div>
+
+                <div class="recent-progress">
+                    <h3>Recent Activity</h3>
+                    <div id="recentProgressList"></div>
+                </div>
+            </div>
+
+            <!-- Teacher Page -->
+            <div id="teacherPage" class="page">
+                <div class="page-header">
+                    <h2>Teacher Dashboard</h2>
+                </div>
+
+                <!-- Class Overview -->
+                <div class="teacher-overview">
+                    <h3>Class Overview</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalStudents">0</div>
+                            <div class="stat-label">Total Students</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="activeStudents">0</div>
+                            <div class="stat-label">Active Students</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="classCompletionRate">0%</div>
+                            <div class="stat-label">Avg Completion Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="atRiskCount">0</div>
+                            <div class="stat-label">At-Risk Students</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deadlines and Tasks Overview -->
+                <div class="deadlines-overview">
+                    <h3>📅 Upcoming Deadlines & Tasks</h3>
+                    <div class="deadline-filters">
+                        <select id="deadlineFilter">
+                            <option value="all">All Deadlines</option>
+                            <option value="today">Due Today</option>
+                            <option value="week">This Week</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                        <select id="studentFilter">
+                            <option value="all">All Students</option>
+                        </select>
+                    </div>
+                    <div id="deadlinesTable"></div>
+                </div>
+
+                <!-- Study Behavior Reports -->
+                <div class="behavior-reports">
+                    <h3>📊 Study Behavior Reports</h3>
+                    <div class="report-filters">
+                        <select id="periodFilter">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30">Last 30 Days</option>
+                            <option value="90">Last 3 Months</option>
+                        </select>
+                        <select id="reportTypeFilter">
+                            <option value="overview">Overview</option>
+                            <option value="tasks">Task Performance</option>
+                            <option value="wellness">Wellness Trends</option>
+                            <option value="engagement">Engagement</option>
+                        </select>
+                    </div>
+                    <div id="behaviorReports"></div>
+                </div>
+
+                <!-- Wellness Reports -->
+                <div class="wellness-reports">
+                    <h3>🧘 Wellness Reports</h3>
+                    <div class="wellness-filters">
+                        <select id="wellnessPeriodFilter">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30">Last 30 Days</option>
+                            <option value="90">Last 3 Months</option>
+                        </select>
+                        <select id="wellnessTypeFilter">
+                            <option value="all">All Wellness Data</option>
+                            <option value="stress">Stress Levels</option>
+                            <option value="focus">Focus Levels</option>
+                            <option value="trends">Trends Analysis</option>
+                        </select>
+                    </div>
+                    <div id="wellnessReports"></div>
+                </div>
+
+                <!-- Students List -->
+                <div class="students-list">
+                    <h3>👥 Students</h3>
+                    <div class="student-filters">
+                        <input type="text" id="studentSearch" placeholder="Search students...">
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="on-track">On Track</option>
+                            <option value="at-risk">At Risk</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div id="studentsTable"></div>
+                </div>
+
+                <!-- At-Risk Students -->
+                <div class="at-risk-students">
+                    <h3>⚠️ Students Needing Attention</h3>
+                    <div id="atRiskList"></div>
+                </div>
+            </div>
+
+            <!-- Profile Settings Page -->
+            <div id="profilePage" class="page">
+                <div class="page-header">
+                    <h2>Profile Settings</h2>
+                </div>
+
+                <div class="profile-forms">
+                    <div class="profile-section">
+                        <h3>Update Profile</h3>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="profileName">Name</label>
+                                <input type="text" id="profileName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmail">Email</label>
+                                <input type="email" id="profileEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileRole">Role</label>
+                                <select id="profileRole" disabled>
+                                    <option value="STUDENT">Student</option>
+                                    <option value="TEACHER">Teacher</option>
+                                    <option value="COUNSELOR">Counselor</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Change Password</h3>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" required minlength="6">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Change Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+  <script src="js/include.js?v=202603220300"></script>
+  <script src="js/spa.js?v=202603220300"></script>
+  <script src="script.js?v=202603220300"></script>
+
+</body>
+</html>

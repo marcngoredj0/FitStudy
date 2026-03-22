@@ -1,0 +1,119 @@
+:root {
+    --primary: #4318FF;
+    --bg-body: #F4F7FE;
+    --bg-card: #FFFFFF;
+    --text-main: #1B2559;
+    --text-secondary: #A3AED0;
+    --border: #E9EDF7;
+    --shadow: 0px 18px 40px rgba(112, 144, 176, 0.1);
+    --blue: #3b82f6; 
+    --red: #ef4444; 
+    --purple: #8b5cf6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'DM Sans', sans-serif; }
+
+.planner-card { 
+    background: var(--bg-card); 
+    border-radius: 20px; 
+    padding: 30px; 
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Header Layout: Search | Month | Add Button */
+.planner-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px;
+}
+
+.search-container { flex: 1; }
+.search-input { 
+    background: var(--bg-body); 
+    border: none; 
+    padding: 12px 20px; 
+    border-radius: 30px; 
+    width: 250px; 
+    outline: none;
+    color: var(--text-main);
+}
+
+.month-navigation { 
+    flex: 1; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 20px;
+}
+.month-name { font-size: 22px; font-weight: 700; min-width: 180px; text-align: center; }
+.nav-arrow { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--text-secondary); }
+
+.action-container { flex: 1; display: flex; justify-content: flex-end; }
+.btn-add { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    padding: 10px 24px; 
+    border-radius: 12px; 
+    font-weight: 700; 
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.btn-add:active { transform: scale(0.95); }
+
+/* Calendar Grid Style */
+.calendar-grid { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    border-top: 1px solid var(--border); 
+    border-left: 1px solid var(--border); 
+}
+
+.weekday { 
+    padding: 15px; 
+    text-align: center; 
+    color: var(--text-secondary); 
+    font-size: 12px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+    border-right: 1px solid var(--border); 
+    border-bottom: 1px solid var(--border);
+    background: #FAFBFF;
+}
+
+.day-cell { 
+    min-height: 130px; 
+    padding: 12px; 
+    border-right: 1px solid var(--border); 
+    border-bottom: 1px solid var(--border); 
+    transition: background 0.2s; 
+    position: relative;
+}
+.day-cell:hover { background: #F8FAFF; }
+.day-num { color: var(--text-secondary); font-size: 14px; font-weight: 700; margin-bottom: 8px; display: block; }
+
+/* Event Labels */
+.event-label { 
+    color: white; font-size: 11px; font-weight: 700; padding: 4px 8px; 
+    border-radius: 6px; margin-bottom: 4px; display: flex; justify-content: space-between; 
+    align-items: center;
+}
+.bg-blue { background: var(--blue); }
+.bg-red { background: var(--red); }
+.bg-purple { background: var(--purple); }
+.delete-btn { cursor: pointer; font-size: 14px; opacity: 0.7; padding-left: 5px; }
+
+/* Simple Modal Overlay */
+#modal { 
+    position: fixed; inset: 0; background: rgba(0,0,0,0.3); 
+    display: none; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-box { 
+    background: white; padding: 25px; border-radius: 16px; width: 340px; 
+    display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow); 
+}
+.modal-input { padding: 12px; border: 1px solid var(--border); border-radius: 8px; outline: none; }
+.save-btn { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 700; }

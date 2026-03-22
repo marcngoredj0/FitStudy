@@ -1,0 +1,111 @@
+<div data-page-css="css/wellness.css" data-page-js="js/wellness.js">
+<audio id="alarmSound" src="sound/alarm.mp3" preload="auto"></audio>
+
+<main class="main-viewport wellness-page">
+    <div class="header">
+        <h1>Wellness & Rest</h1>
+        <p>Take care of yourself to study better</p>
+    </div>
+
+    <div class="alert-banner">
+        <div class="alert-info">
+            <span style="font-size: 24px;">⚠️</span>
+            <div>
+                <h3>High Stress Detected</h3>
+                <p>You've been studying for 2+ hours. Recharge now.</p>
+            </div>
+        </div>
+        <div class="alert-actions">
+            <button class="btn-white" onclick="startExercise('breathing')">Start Now</button>
+        </div>
+    </div>
+
+    <div class="grid-top">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:600; color:var(--text-muted);">
+                <span>Current Stress Level</span><span>⚡</span>
+            </div>
+            <div class="meter-container">
+    <div class="meter-fill"></div>
+    <div class="pointer"></div>
+</div>
+            <div style="display:flex; justify-content:space-between;">
+                <div><span>Study time</span><br><strong>2.5h</strong></div>
+                <div><span>Breaks</span><br><strong>1</strong></div>
+                <div><span>Status</span><br><strong style="color:#eab308;">Moderate</strong></div>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong>Auto-Care Mode</strong>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <p style="font-size:13px; opacity:0.8; line-height:1.5;">Suggests exercises automatically when stress peaks.</p>
+        </div>
+    </div>
+
+    <div class="exercise-section">
+        <div class="section-header" style="display:flex; justify-content:space-between; margin-bottom:25px;">
+            <h2 style="font-size:18px;">Choose a Rest Exercise</h2>
+            <div style="font-size:12px; color:var(--text-muted);">🕒 Today: <span id="completedCount">2</span> completed</div>
+        </div>
+
+        <div class="exercise-row">
+            <div class="ex-card c-blue" onclick="startExercise('breathing')">
+                <div class="icon-sq bg-blue-i">🌬️</div>
+                <strong>Breathing</strong>
+                <p>Calm your mind</p>
+                <span class="ex-tag t-blue">4 min · Calming</span>
+            </div>
+
+            <div class="ex-card c-purple" onclick="startExercise('eyeRest')">
+                <div class="icon-sq bg-purple-i">👁️</div>
+                <strong>Eye Rest</strong>
+                <p>Reduce eye strain</p>
+                <span class="ex-tag t-purple">2 min · Relief</span>
+            </div>
+
+            <div class="ex-card c-green" onclick="startExercise('stretching')">
+                <div class="icon-sq bg-green-i">🧘</div>
+                <strong>Stretching</strong>
+                <p>Release tension</p>
+                <span class="ex-tag t-green">5 min · Physical</span>
+            </div>
+
+            <div class="ex-card c-yellow" onclick="startExercise('meditation')">
+                <div class="icon-sq bg-yellow-i">🧠</div>
+                <strong>Meditation</strong>
+                <p>Refocus mind</p>
+                <span class="ex-tag t-yellow">10 min · Deep</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- EXERCISE MODAL -->
+<div class="modal-overlay" id="exerciseModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div id="modalIcon" class="modal-icon-big"></div>
+        <h2 id="modalTitle" style="font-size:18px; font-weight:700;"></h2>
+        <div id="timer" class="timer-display">0:00</div>
+        
+        <div class="modal-instructions">
+            <h4 style="margin-bottom:10px;">Quick Steps:</h4>
+            <ul id="modalSteps"></ul>
+        </div>
+
+        <button class="btn-modal-start" id="startBtn" onclick="toggleTimer()">Start</button>
+    </div>
+</div>
+
+<!-- ALARM MODAL -->
+<div class="modal-overlay" id="alarmModal">
+    <div class="modal-content">
+        <h2>⏰ Alarm!</h2>
+        <p>Your exercise is done!</p>
+        <button class="btn-modal-start" onclick="turnOffAlarm()">Turn Off Alarm</button>
+    </div>
+</div>
+</div>

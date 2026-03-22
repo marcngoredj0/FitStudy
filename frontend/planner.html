@@ -1,0 +1,48 @@
+<div data-page-css="css/planner.css" data-page-js="js/planner.js">
+
+<div class="planner-card">
+    <!-- Header -->
+    <div class="planner-header">
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search tasks...">
+        </div>
+
+        <div class="month-navigation">
+            <button class="nav-arrow" onclick="changeDate(-1)">&larr;</button>
+            <h2 class="month-name" id="monthDisplay">Month Year</h2>
+            <button class="nav-arrow" onclick="changeDate(1)">&rarr;</button>
+        </div>
+
+        <div class="action-container">
+            <button class="btn-add" onclick="openEventModal()">+ Add Event</button>
+        </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="calendar-grid" id="calendar">
+        <div class="weekday">Sun</div>
+        <div class="weekday">Mon</div>
+        <div class="weekday">Tue</div>
+        <div class="weekday">Wed</div>
+        <div class="weekday">Thu</div>
+        <div class="weekday">Fri</div>
+        <div class="weekday">Sat</div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modal">
+    <div class="modal-box">
+        <h3>Add New Event</h3>
+        <input type="text" id="eventTitle" class="modal-input" placeholder="Task Name (e.g. Physics Lab)">
+        <input type="date" id="eventDate" class="modal-input">
+        <select id="eventColor" class="modal-input">
+            <option value="bg-blue">Blue (Study)</option>
+            <option value="bg-red">Red (Urgent)</option>
+            <option value="bg-purple">Purple (Other)</option>
+        </select>
+        <button class="save-btn" onclick="saveEvent()">Create Event</button>
+        <button onclick="closeEventModal()" style="border:none; background:none; cursor:pointer; color:var(--text-secondary)">Cancel</button>
+    </div>
+</div>
+</div>

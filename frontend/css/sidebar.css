@@ -1,0 +1,90 @@
+:root {
+    --bg-body: #f1f5ff;
+    --sidebar: #0f172a;
+    --card: #ffffff;
+    --card-light: #eef2ff;
+    --accent-blue: #3b82f6;
+    --text-main: #0f172a;
+    --text-secondary: #64748b;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, Segoe UI, sans-serif;
+}
+
+/* BODY FLEX */
+body {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background: var(--bg-body);
+    color: var(--text-main);
+    overflow: hidden; /* Prevents double scrollbars */
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; /* Keeps sidebar from shrinking on small screens */
+}
+
+/* LOGO */
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #60a5fa;
+    margin-bottom: 40px;
+}
+
+/* NAV ITEMS */
+.nav-item {
+    padding: 14px;
+    color: #94a3b8;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+    text-decoration: none;
+    display: block;
+}
+.nav-item:hover, .nav-item.active {
+    background: #1e293b;
+    color: white;
+}
+
+/* DASHBOARD */
+.dashboard-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 28px;
+    padding: 28px;
+    height: 100vh; 
+    overflow-y: auto; /* This allows the dashboard to scroll if content is long */
+    align-items: start; /* Prevents children from stretching strangely */
+}
+
+/* LEFT COLUMN */
+.main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    min-height: 100%; /* Ensures it fills the height of the grid */
+}
+
+/* RIGHT COLUMN */
+.right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    /* Optional: overflow-y: auto; if you want this column to scroll independently */
+}

@@ -1,0 +1,69 @@
+ :root {
+            --sidebar-bg: #0f172a;
+            --main-bg: #f8fafc;
+            --white: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --alert-red: #ff5252;
+            --purple-card: #6d28d9;
+            --border-color: #e2e8f0;
+        }
+
+       .wellness-page * { 
+        box-sizing: border-box; 
+        margin: 0; 
+        padding: 0; 
+        font-family: 'Inter', sans-serif; 
+    }
+    .wellness-page {
+    background-color: var(--main-bg);
+    color: var(--text-main);
+}
+
+
+
+        .main-viewport { flex: 1; padding: 40px; overflow-y: auto; }
+        .header h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+        .header p { color: var(--text-muted); font-size: 14px; margin-bottom: 30px; }
+
+        .alert-banner { background-color: var(--alert-red); border-radius: 20px; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; color: white; margin-bottom: 30px; }
+        .alert-info { display: flex; align-items: center; gap: 15px; }
+        .alert-actions .btn-white { background: white; color: var(--alert-red); border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+
+        .grid-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 25px; margin-bottom: 30px; }
+        .card { background: var(--white); border-radius: 24px; padding: 30px; border: 1px solid var(--border-color); }
+        .meter-container { height: 12px; background: linear-gradient(to right, #4ade80, #facc15, #f87171); border-radius: 10px; margin: 25px 0; position: relative; }
+        .pointer { width: 16px; height: 16px; background: white; border: 3px solid #cbd5e1; border-radius: 50%; position: absolute; left: 55%; top: -2px; }
+        .card-purple { background-color: var(--purple-card); color: white; border: none; }
+
+        .exercise-section { background-color: #fcfdfe; border: 1px solid var(--border-color); border-radius: 28px; padding: 30px; }
+        .exercise-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .ex-card { border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 15px; transition: 0.2s; cursor: pointer; border: 1px solid transparent; }
+        .ex-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.04); }
+
+        .c-blue { background-color: #f0f9ff; } .bg-blue-i { background: #0ea5e9; } .t-blue { color: #0ea5e9; }
+        .c-purple { background-color: #f5f3ff; } .bg-purple-i { background: #8b5cf6; } .t-purple { color: #8b5cf6; }
+        .c-green { background-color: #f0fdf4; } .bg-green-i { background: #22c55e; } .t-green { color: #22c55e; }
+        .c-yellow { background-color: #fffbeb; } .bg-yellow-i { background: #f59e0b; } .t-yellow { color: #f59e0b; }
+        .icon-sq { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-content { background: white; width: 400px; border-radius: 24px; padding: 40px; text-align: center; position: relative; }
+        .close-modal { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 24px; color: var(--text-muted); }
+        .modal-icon-big { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px; color: white; }
+        .timer-display { font-size: 56px; font-weight: 700; margin: 24px 0; }
+        .modal-instructions { text-align: left; margin-bottom: 30px; }
+        .modal-instructions li { list-style: none; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .btn-modal-start { color: white; border: none; width: 100%; padding: 16px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 16px; }
+
+        .switch { position: relative; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(255,255,255,0.3); border-radius: 24px; transition: .4s; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: .4s; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        #alarmModal .modal-content { text-align:center; }
+        #alarmModal h2 { font-size: 24px; margin-bottom: 20px; color: var(--alert-red); }
+        #alarmModal p { font-size: 16px; margin-bottom: 20px; }
+        #alarmModal .btn-modal-start { background-color: var(--alert-red); color: white; }
